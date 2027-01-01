@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: ghcr.io/youssefoubens/ci-learn:$SHA
+          image: ghcr.io/youssefoubens/ci-learn:64cd1a5f0c2342d692045a626a389ce42445e62b
           ports:
             - containerPort: 3000
           readinessProbe:

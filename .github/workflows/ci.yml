@@ -72,3 +72,23 @@ jobs:
              org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
 
       
+  update-manifest:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Put new image tag in the manifest
+        run: |
+          sed -i "s|image: ghcr.io/.*|image: ghcr.io/${{ github.repository }}:${{ github.sha }}" k8s/deployment.yaml
+      - name: Commit the chage 
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "deploy: ${{ github.sha }} [skip ci]" || echo "nothing to commit"
+          git push
+    

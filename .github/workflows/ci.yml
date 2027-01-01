@@ -84,7 +84,7 @@ jobs:
 
       - name: Put new image tag in the manifest
         run: |
-          sed -i "s|image: ghcr.io/.*|image: ghcr.io/${{ github.repository }}:${{ github.sha }}" k8s/deployment.yaml
+          sed -i "s|image: ghcr.io/.*|image: ghcr.io/${{ github.repository }}:${{ github.sha }}|" k8s/deployment.yaml
       - name: Commit the chage 
         run: |
           git config user.name "github-actions[bot]"
